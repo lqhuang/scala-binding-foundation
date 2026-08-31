@@ -1,0 +1,6 @@
+"""Top-level project files."""
+
+exports_files([
+    "README.md",
+    "maven_install.json",
+])
