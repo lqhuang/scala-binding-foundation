@@ -1,0 +1,8 @@
+index: index.md
+subsection:
+  - title: Proposal
+    page: proposal.md
+  - title: Bootstrap workflow
+    page: workflow-bootstrap.md
+  - title: Maintenance workflow
+    page: workflow-maintaining.md

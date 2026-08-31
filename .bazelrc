@@ -1,0 +1,4 @@
+build --java_runtime_version=remotejdk_25
+build --tool_java_runtime_version=remotejdk_25
+
+try-import %workspace%/user.bazelrc
