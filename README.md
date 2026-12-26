@@ -180,6 +180,7 @@ Within each library, the source layout follows the upstream headers so maintaine
 The following examples show how separate Scala files represent enumerations, constants, types, and functions from `ssl.h`.
 
 ```scala
+// openssl/_libssl/ssl/Enumerations.scala
 package snbf.openssl._libssl.ssl
 
 private[ssl] object Enumerations:
@@ -203,6 +204,7 @@ private[ssl] object Enumerations:
 ```
 
 ```scala
+// openssl/_libssl/ssl/Constants.scala
 package snbf.openssl._libssl.ssl
 
 import scala.scalanative.unsafe.*
@@ -243,13 +245,14 @@ private[openssl] object Constants:
 ```
 
 ```scala
+// openssl/_libssl/ssl/Types.scala
+package snbf.openssl._libssl.ssl
+
 /// Header bindings for OpenSSL <openssl/ssl.h>
 ///
 /// References:
 ///
 /// 1. https://github.com/openssl/openssl/blob/master/include/openssl/ssl.h.in
-package snbf.openssl._libssl.ssl
-
 private[openssl] object Types:
   opaque type SSL_CONN_CLOSE_INFO = CStruct5[ULong, ULong, CString, USize, UInt]
 
@@ -289,6 +292,7 @@ private[openssl] object Types:
 ```
 
 ```scala
+// openssl/_libssl/ssl/Functions.scala
 package snbf.openssl._libssl.ssl
 
 @extern
@@ -627,9 +631,9 @@ Therefore, I want to emphasize the importance of having a real downstream user t
 
 ### Implementation details
 
-#### C parsing and macro expansion with EDC or ClangIR
+#### C parsing and macro expansion with EDG or ClangIR
 
-I hope to try EDC or ClangIR as the front end for the binding generator. EDC is a well-known, industrial-strength C parser that supports macro expansion. Reliable bindings depend on accurate parsing and macro expansion.
+I hope to try EDG or newer ClangIR tokens as the front end for the binding generator. EDG is a well-known, industrial-strength C parser that supports macro expansion. Reliable bindings depend on accurate parsing and macro expansion.
 
 #### Omitting symbols and functions
 
@@ -638,3 +642,16 @@ Omitting unnecessary symbols or functions can keep the bindings smaller and simp
 #### Overriding and adding symbols and functions
 
 Bindings can override native symbols or functions to customize their behavior or adapt them to the project's needs. They can also add symbols or functions to supplement the native library. For each override or addition, document why the project needs it and how it works.
+
+## Resources and References
+
+- [Scala Native SNAPSHOT documentation](https://scala-native.org/en/latest/)
+- [gh:scala-native/scala-native-bindgen](https://github.com/scala-native/scala-native-bindgen): Scala Native Binding Generator <https://scala-native.github.io/scala-native-bindgen/>
+- [gh:scala-native/improvement-proposals](https://github.com/scala-native/improvement-proposals): Scala Native Improvement Proposals
+- [gh:indoorvivants/sn-bindgen](https://github.com/indoorvivants/sn-bindgen): Scala 3 native binding generator + libclang facade <https://sn-bindgen.indoorvivants.com>
+- [gh:indoorvivants/sn-bindgen-examples](https://github.com/indoorvivants/sn-bindgen-examples): Examples of using Scala 3 Native to interop with various C libraries using sn-bindgen
+- [gh:edgcpp/compiler](https://github.com/edgcpp/compiler): The Open EDG C & C++ Compiler Project <https://edgcpp.org>
+- [ClangIR - Clang](https://clang.llvm.org/docs/CIR/index.html)
+- [gh:sqlite/sqlite](https://github.com/sqlite/sqlite): Official Git mirror of the SQLite source tree
+- [gh:curl/curl](https://github.com/curl/curl): A command line tool and library for transferring data with URL syntax. libcurl offers a myriad of powerful features <https://curl.se/>
+- [gh:openssl/openssl](https://github.com/openssl/openssl): General purpose TLS and crypto library <https://openssl-library.org/>
