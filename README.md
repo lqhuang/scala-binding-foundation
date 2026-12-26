@@ -180,7 +180,7 @@ Within each library, the source layout follows the upstream headers so maintaine
 The following examples show how separate Scala files represent enumerations, constants, types, and functions from `ssl.h`.
 
 ```scala
-package openssl._libssl.ssl
+package snbf.openssl._libssl.ssl
 
 private[ssl] object Enumerations:
 
@@ -203,7 +203,7 @@ private[ssl] object Enumerations:
 ```
 
 ```scala
-package openssl._libssl.ssl
+package snbf.openssl._libssl.ssl
 
 import scala.scalanative.unsafe.*
 import scala.scalanative.unsigned.UnsignedRichInt
@@ -248,7 +248,7 @@ private[openssl] object Constants:
 /// References:
 ///
 /// 1. https://github.com/openssl/openssl/blob/master/include/openssl/ssl.h.in
-package openssl._libssl.ssl
+package snbf.openssl._libssl.ssl
 
 private[openssl] object Types:
   opaque type SSL_CONN_CLOSE_INFO = CStruct5[ULong, ULong, CString, USize, UInt]
@@ -289,7 +289,7 @@ private[openssl] object Types:
 ```
 
 ```scala
-package openssl._libssl.ssl
+package snbf.openssl._libssl.ssl
 
 @extern
 private[openssl] trait Functions extends MacroFunctions:
@@ -313,12 +313,12 @@ private[openssl] trait Functions extends MacroFunctions:
 In `libssl.scala`, import the `Functions` trait and export the bindings for the target platform:
 
 ```scala
-package openssl.libssl
+package snbf.openssl.libssl
 
 import scala.scalanative.meta.LinktimeInfo.isWindows
 import scala.scalanative.unsafe.{extern, link}
 
-import _root_.openssl._libssl.ssl.Functions
+import _root_.snbf.openssl._libssl.ssl.Functions
 
 
 @link("libssl")
@@ -343,10 +343,10 @@ The link name depends on the platform and the OpenSSL distribution. For example,
 
 ##### Public module interface
 
-Downstream applications can import `openssl.libssl` to call OpenSSL functions:
+Downstream applications can import `snbf.openssl.libssl` to call OpenSSL functions:
 
 ```scala
-import openssl.libssl
+import snbf.openssl.libssl
 
 @main
 def main(args: Array[String]): Unit = {
