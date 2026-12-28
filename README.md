@@ -4,6 +4,10 @@ This project aims to bring foundational bindings to the Scala (Native) ecosystem
 
 Once these ideas mature, we can consider submitting them as formal Scala Native Improvement Proposals to [scala-native/improvement-proposals](https://github.com/scala-native/improvement-proposals).
 
+> [!NOTES]
+>
+> Naming things is indeed hard. Or should we call it Scala Native Foundation instead? Feel free to suggest better names or improvements as the project evolves.
+
 ## Project status and scope
 
 The project is still in the proposal and early development stages.
